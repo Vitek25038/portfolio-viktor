@@ -3,20 +3,35 @@
 
 <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Портфолио Виктора</title>
     <link rel="stylesheet" href="style.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&amp;display=swap" rel="stylesheet" />
 </head>
 
 <body>
+    <video autoplay muted loop playsinline class="bg-video" aria-hidden="true" preload="none"></video>
+    <script>
+        const backgroundVideo = document.querySelector('.bg-video');
+        const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+        function updateVideo() {
+            if (reducedMotion.matches || navigator.connection?.saveData) {
+                backgroundVideo.removeAttribute('src');
+                backgroundVideo.load();
+            } else {
+                backgroundVideo.src = 'media/background.mp4';
+            }
+        }
+        window.addEventListener('load', updateVideo);
+        reducedMotion.addEventListener('change', updateVideo);
+    </script>
+
     <header>
         <h1>Привет! Я Виктор 👋</h1>
         <p>Фронтенд-разработчик. Здесь мои проекты:</p>
         <p>💻 Люблю превращать макеты в живые интерфейсы. Сейчас изучаю JavaScript и Angular.</p>
         <p>🔧 Навыки: HTML • CSS • JavaScript • Git • Figma • VS Code</p>
         <p>🚀 Моя цель — устроиться в команду как junior frontend-разработчик и расти в реальных проектах.</p>
-    </header>
-
     </header>
 
     <!-- Значки навыков -->
@@ -31,28 +46,15 @@
     </div>
 
     <main>
-        <!-- карточки проектов -->
-    </main>
-
-
-    <main>
         <section class="project">
             <h2>🧮 Калькулятор</h2>
             <p>Простой HTML/JS калькулятор с переключением темы</p>
             <a href="calculator/calculator.html" class="btn">Открыть проект</a>
-
         </section>
     </main>
 
     <footer>
-        <p>© 2025 Виктор | <a href="https://github.com/Vitek25038" target="_blank">Виктор</a></p>
+        <p>© 2025 Виктор | <a href="https://github.com/Vitek25038" target="_blank" rel="noopener">Виктор</a></p>
     </footer>
 </body>
-
-<video autoplay muted loop playsinline class="bg-video">
-    <source src="media/background.mp4" type="video/mp4" />
-    Ваш браузер не поддерживает видео.
-</video>
-
-
 </html>
